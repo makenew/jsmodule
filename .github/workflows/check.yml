@@ -43,22 +43,14 @@ jobs:
       - name: Coverage
         run: npm run report
   lint:
-    name: Lint (Node.js v${{ matrix.node }})
+    name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        node:
-          - '24'
-          - '26'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Setup
         uses: $/.github/actions/setup
-        with:
-          node_version: ${{ matrix.node }}
       - name: Lint
         run: npm run lint
   build:
