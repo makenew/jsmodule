@@ -24,6 +24,7 @@ export default [
     rules: {
       'no-unused-vars': 'off',
       'import-x/extensions': ['error', 'ignorePackages'],
+      'import-x/no-cycle': ['error', { ignoreExternal: true }],
       'import-x/no-duplicates': ['error', { 'prefer-inline': true }],
       'no-restricted-imports': ['error', { patterns: ['..', '../**'] }],
       'unused-imports/no-unused-imports': 'error',
