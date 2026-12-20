@@ -8,8 +8,8 @@ export const builder = {
   x: {
     type: 'string',
     default: 'TODO',
-    describe: 'TODO'
-  }
+    describe: 'TODO',
+  },
 }
 
 export const handler = async ({ x, logger }) => {
