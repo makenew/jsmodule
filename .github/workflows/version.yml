@@ -33,3 +33,15 @@ jobs:
         uses: $/.github/actions/setup
       - name: Cut ${{ github.event.inputs.version }} version
         run: npm version --sign-git-tag=true ${{ github.event.inputs.version }}
+      - name: Record prerelease channel
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          version="${tag%%+*}"
+          case "$version" in
+            *-*) channel="${version#*-}"; channel="${channel%%.*}" ;;
+            *) echo "Stable release, no channel note required."; exit 0 ;;
+          esac
+          git notes --ref "semantic-release-$tag" add --force \
+            --message "{\"channels\":[\"$channel\"]}" "$tag^{commit}"
+          git push origin "refs/notes/semantic-release-$tag"
+          echo "Recorded $tag on the '$channel' channel."
