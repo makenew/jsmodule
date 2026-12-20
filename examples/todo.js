@@ -1,4 +1,4 @@
-import { todo } from '../index.js'
+import { todo } from '@makenew/jsmodule'
 
 export const command = 'todo x'
 
