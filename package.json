@@ -6,7 +6,7 @@
   "type": "module",
   "main": "index.js",
   "exports": {
-    "import": "./index.js"
+    "default": "./index.js"
   },
   "imports": {
     "#lib/*.js": "./lib/*.js",
