@@ -36,7 +36,7 @@ jobs:
           path: .
       - name: Get meta
         id: meta
-        run: echo "tgz=$(ls *.tgz | head -n1)" >> $GITHUB_OUTPUT
+        run: echo "tgz=$(ls *.tgz | head -n1)" >> "$GITHUB_OUTPUT"
       - name: Publish
         uses: JS-DevTools/npm-publish@v4
         with:
