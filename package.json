@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/package.json",
   "name": "@makenew/jsmodule",
   "version": "11.1.4",
   "description": "Package skeleton for a JavaScript module.",
