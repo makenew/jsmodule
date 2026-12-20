@@ -7,6 +7,8 @@ Package skeleton for a JavaScript module.
 
 ## Description
 
+<!-- makenew:start -->
+
 Bootstrap a new JavaScript module in five minutes or less.
 
 ### Features
@@ -32,12 +34,9 @@ Bootstrap a new JavaScript module in five minutes or less.
 [JavaScript neostandard Style]: https://github.com/neostandard/neostandard
 [Keep a CHANGELOG]: https://keepachangelog.com/
 [Node.js test runner]: https://nodejs.org/api/test.html
-[Node.js]: https://nodejs.org/
 [Prettier]: https://prettier.io/
 [Shields.io]: https://shields.io/
 [landlubber]: https://github.com/razor-x/landlubber
-[npm]: https://www.npmjs.com/
-[semantic-release]: https://semantic-release.gitbook.io/semantic-release/
 [yargs]: https://yargs.js.org/
 
 ### Bootstrapping a new project
@@ -101,6 +100,8 @@ The actual changes for this project are documented in the commit history
 and summarized under [Releases].
 
 [Releases]: https://github.com/makenew/jsmodule/releases
+
+<!-- makenew:end -->
 
 ## Installation
 
@@ -218,7 +219,6 @@ Set these additional secrets to enable the action:
 - `GPG_PRIVATE_KEY`: The GitHub user's [GPG private key].
 - `GPG_PASSPHRASE`: The GitHub user's GPG passphrase.
 
-[GitHub Actions]: https://github.com/features/actions
 [GPG private key]: https://github.com/marketplace/actions/import-gpg#prerequisites
 
 ## Contributing
