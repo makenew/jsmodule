@@ -1,7 +1,8 @@
-import test from 'ava'
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
 
 import { todo } from '@makenew/jsmodule'
 
-test('todo: returns argument', (t) => {
-  t.is(todo('todo'), 'todo', 'returns input')
+test('todo: returns argument', () => {
+  assert.equal(todo('todo'), 'todo', 'returns input')
 })

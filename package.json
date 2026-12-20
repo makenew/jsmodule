@@ -36,17 +36,17 @@
     "!**/*.test.js"
   ],
   "scripts": {
-    "test": "c8 ava",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=\"lib/**/*.js\" --test-coverage-exclude=\"**/*.test.js\" \"lib/**/*.test.js\" \"test/**/*.test.js\"",
     "pretest": "node index.js",
-    "test:update": "ava --update-snapshots",
-    "test:watch": "ava --watch",
-    "test:debug": "ava debug --break",
+    "test:update": "node --test --test-update-snapshots \"lib/**/*.test.js\" \"test/**/*.test.js\"",
+    "test:watch": "node --test --watch \"lib/**/*.test.js\" \"test/**/*.test.js\"",
+    "test:debug": "node --test --inspect-brk \"lib/**/*.test.js\" \"test/**/*.test.js\"",
     "lint": "eslint .",
     "postlint": "prettier --check --ignore-path .gitignore .",
     "postversion": "git push --follow-tags",
-    "example": "node examples",
-    "example:inspect": "node --inspect examples",
-    "report": "c8 report",
+    "example": "node examples/index.js",
+    "example:inspect": "node --inspect examples/index.js",
+    "report": "node --test --experimental-test-coverage --test-coverage-include=\"lib/**/*.js\" --test-coverage-exclude=\"**/*.test.js\" --test-reporter=lcov \"lib/**/*.test.js\" \"test/**/*.test.js\"",
     "format": "prettier --write --ignore-path .gitignore .",
     "preformat": "eslint --fix ."
   },
@@ -65,8 +65,6 @@
     }
   },
   "devDependencies": {
-    "ava": "^6.0.1",
-    "c8": "^9.1.0",
     "eslint": "^10.17.0",
     "eslint-plugin-import-x": "^4.20.4",
     "eslint-plugin-simple-import-sort": "^14.0.0",
