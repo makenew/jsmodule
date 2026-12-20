@@ -1,4 +1,4 @@
-ARG VARIANT="20"
+ARG VARIANT="26"
 
 FROM mcr.microsoft.com/devcontainers/javascript-node:${VARIANT}
 
