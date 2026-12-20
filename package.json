@@ -39,9 +39,9 @@
     "postversion": "git push --follow-tags",
     "example": "node examples",
     "example:inspect": "node --inspect examples",
-    "format": "eslint --ignore-path .gitignore --fix --ext .js,.cjs,.mjs .",
-    "preformat": "prettier --write --ignore-path .gitignore .",
-    "report": "c8 report"
+    "report": "c8 report",
+    "format": "prettier --write --ignore-path .gitignore .",
+    "preformat": "eslint --ignore-path .gitignore --fix --ext .js,.cjs,.mjs ."
   },
   "engines": {
     "node": ">=22.12.0",
