@@ -40,6 +40,8 @@ jobs:
           node_version: ${{ matrix.node }}
       - name: Test
         run: npm test
+      - name: Coverage
+        run: npm run report
   lint:
     name: Lint (Node.js v${{ matrix.node }})
     runs-on: ubuntu-latest

@@ -36,7 +36,7 @@
     "!**/*.test.js"
   ],
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-coverage-include=\"lib/**/*.js\" --test-coverage-exclude=\"**/*.test.js\" \"lib/**/*.test.js\" \"test/**/*.test.js\"",
+    "test": "node --test \"lib/**/*.test.js\" \"test/**/*.test.js\"",
     "pretest": "node index.js",
     "test:update": "node --test --test-update-snapshots \"lib/**/*.test.js\" \"test/**/*.test.js\"",
     "test:watch": "node --test --watch \"lib/**/*.test.js\" \"test/**/*.test.js\"",
