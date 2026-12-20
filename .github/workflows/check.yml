@@ -96,26 +96,8 @@ jobs:
         with:
           name: ${{ needs.build.outputs.artifact_name }}
           path: .
-      - name: Find packages
-        uses: tj-actions/glob@v21
-        id: packages
-        with:
-          files: '*.tgz'
-      - name: Create package.json
-        uses: DamianReeves/write-file-action@v1.3
-        with:
-          write-mode: overwrite
-          path: package.json
-          contents: |
-            {"type":"module"}
-      - name: Create index.js
-        uses: DamianReeves/write-file-action@v1.3
-        with:
-          write-mode: overwrite
-          path: index.js
-          contents: |
-            import '@makenew/jsmodule'
       - name: Install
-        run: npm install --save ${{ steps.packages.outputs.paths }}
-      - name: Run
-        run: node index.js
+        shell: bash
+        run: npm install --no-save ./*.tgz
+      - name: Test import
+        run: node --input-type=module -e "import '@makenew/jsmodule'"
