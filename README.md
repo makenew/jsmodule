@@ -190,7 +190,9 @@ $ gh workflow run version.yml --raw-field version=<version>
 
 ## GitHub Actions
 
-_GitHub Actions should already be configured: this section is for reference only._
+GitHub Actions dependencies are pinned in the [Actions lockfile].
+
+[Actions lockfile]: https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies
 
 The following repository secrets must be set on [GitHub Actions]:
 
