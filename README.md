@@ -67,11 +67,13 @@ Bootstrap a new JavaScript module in five minutes or less.
    $ git remote add origin git@github.com:<user>/<new-node-lib>.git
    $ git push -u origin main
    ```
-6. Ensure the GitHub action passes,
-   then publish the initial version of the package with
+6. Once checks pass, publish the first version from your machine,
+   then [configure Trusted Publishing](#npm-trusted-publishing).
    ```
    $ npm install
-   $ npm version patch
+   $ npm version patch --ignore-scripts
+   $ npm publish --access public
+   $ git push --follow-tags
    ```
 
 ### Updating from this skeleton
@@ -194,11 +196,15 @@ GitHub Actions dependencies are pinned in the [Actions lockfile].
 
 [Actions lockfile]: https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies
 
-The following repository secrets must be set on [GitHub Actions]:
+### npm Trusted Publishing
 
-- `NPM_TOKEN`: npm token for installing and publishing packages.
+In the package settings on npmjs.com, add a [GitHub Actions trusted publisher]
+with the GitHub owner and repository for your package, and set the workflow
+filename to `publish.yml`.
 
-These must be set manually.
+For a new package, publish the first version locally so you can access its settings.
+
+[GitHub Actions trusted publisher]: https://docs.npmjs.com/trusted-publishers/
 
 ### Secrets for Optional GitHub Actions
 
