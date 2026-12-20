@@ -35,7 +35,7 @@
     "test:watch": "ava --watch",
     "test:debug": "ava debug --break",
     "lint": "eslint --ignore-path .gitignore --ext .js,.cjs,.mjs .",
-    "prelint": "prettier --check --ignore-path .gitignore .",
+    "postlint": "prettier --check --ignore-path .gitignore .",
     "postversion": "git push --follow-tags",
     "example": "node examples",
     "example:inspect": "node --inspect examples",
